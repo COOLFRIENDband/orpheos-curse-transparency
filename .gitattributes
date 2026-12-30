@@ -1,0 +1,7 @@
+# Keep the original sources and embedded test script byte-for-byte across platforms.
+*.cs -text
+*.js -text
+*.manifest -text
+Package-index.txt -text
+*.md text eol=lf
+*.ps1 text eol=crlf

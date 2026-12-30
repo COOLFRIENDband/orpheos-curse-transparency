@@ -1,0 +1,14 @@
+# This repo contains the Windows launcher, documentation and verification scripts only.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Package-index.txt
+!/Verify.ps1
+!/Compare-Launcher.ps1
+!/Boot.cs
+!/Disk.cs
+!/Loading.cs
+!/Palace.cs
+!/game.manifest
+!/self-test.js
