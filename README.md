@@ -1,8 +1,8 @@
 # Orpheo's Curse | Check your Windows download
 
-**COOL FRIEND | Windows x64 | Fan restoration 1.0.15**
+**COOL FRIEND | Windows x64 | Fan restoration 1.0.16**
 
-**The 1.0.15 game EXE is unsigned.** Windows may show "Unknown publisher" or an [unrecognized app warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). This page lets you check your copy before deciding whether to open it. It covers the main game EXE only. The separate updater is outside this review.
+**The 1.0.16 game EXE is unsigned.** Windows may show "Unknown publisher" or an [unrecognized app warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). This page lets you check your copy before deciding whether to open it. It covers the main game EXE only. The separate updater is outside this review.
 
 ## Check your copy without opening the game
 
@@ -11,15 +11,15 @@
 3. Open PowerShell in the extracted folder and run the built-in command below. You don't need to download any scripts from this repository.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Orpheos-Curse-1.0.15.exe
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Orpheos-Curse-1.0.16.exe
 ```
 
 Compare the full hash with the EXE row below. Capitalization doesn't matter. To check the original ZIP instead, use its filename in the same command.
 
-| Windows 1.0.15 file | Bytes | SHA-256 |
+| Windows 1.0.16 file | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `Orpheos-Curse-1.0.15.exe` | 3,938,461,503 | `a977591f77d9495e25e403c1524c449b0dec664eeee521ea487079a00079239a` |
-| `Orpheos-Curse-1.0.15-Windows.zip` | 3,870,459,287 | `bdb7f9c9ae7154f4e042be61d71ae3532c62bdd84b2c6c09bb7cca547b50acf1` |
+| `Orpheos-Curse-1.0.16.exe` | 3,938,461,901 | `798147a9b061d1483aee5e2c6445c1050ad92ac3dbba504aa1d44334f55e6de2` |
+| `Orpheos-Curse-1.0.16-Windows.zip` | 3,870,459,644 | `86a2d56267ac853d60fab9ca3fc64571b8d0442ebda121f1fae930787adb978e` |
 
 If the checksums differ, leave the file closed. Check the version, file type and whether the download finished. A matching hash tells you that your file matches the release recorded here. It cannot establish that a file is safe or verify who wrote it.
 
@@ -40,10 +40,10 @@ These are checks we ran on our own release. A scanner can miss threats, especial
 | Part of the EXE | Size in bytes |
 | --- | ---: |
 | Windows launcher, embedded libraries and startup resources | 1,510,912 |
-| Packed files, including the two HTML pages | 3,936,477,462 |
+| Packed files, including the two HTML pages | 3,936,477,860 |
 | File directory | 473,105 |
 | Package footer | 24 |
-| **Total** | **3,938,461,503** |
+| **Total** | **3,938,461,901** |
 
 The directory lists the top-level entries in the package. It does not list code and assets embedded inside other files. Some entries have generic `.bin` names. File extensions alone can't tell you what a file contains.
 
@@ -64,14 +64,14 @@ The launcher uses `%LOCALAPPDATA%\OrpheosPalace` for its WebView2 profile and lo
 
 ## Inspect the packaged code
 
-The HTML pages include inline media, fonts and game data. To read both pages exactly as shipped, use your own local copy of the 1.0.15 game. Review [Verify.ps1](Verify.ps1) first. Run the following from this repository’s root, adjusting the game path. Choose a new folder outside the repository for the private review copies.
+The HTML pages include inline media, fonts and game data. To read both pages exactly as shipped, use your own local copy of the 1.0.16 game. Review [Verify.ps1](Verify.ps1) first. Run the following from this repository’s root, adjusting the game path. Choose a new folder outside the repository for the private review copies.
 
 ```powershell
-$game = 'C:\Games\Orpheos-Curse-1.0.15.exe'
-.\Verify.ps1 -Game $game -ExportPages "$env:TEMP\Orpheo-1.0.15-review"
+$game = 'C:\Games\Orpheos-Curse-1.0.16.exe'
+.\Verify.ps1 -Game $game -ExportPages "$env:TEMP\Orpheo-1.0.16-review"
 ```
 
-The script checks the entire file, package layout, launcher and both pages. It saves the original page bytes as `game.html.txt` and `listening-room.html.txt` for inspection in a text editor. It never starts the game. Omit `-ExportPages` to check the file without exporting anything. The internal name `Orpheos-Curse-0.9.11.html` is a legacy path. The page carries the 1.0.15 build number.
+The script checks the entire file, package layout, launcher and both pages. It saves the original page bytes as `game.html.txt` and `listening-room.html.txt` for inspection in a text editor. It never starts the game. Omit `-ExportPages` to check the file without exporting anything. The internal name `Orpheos-Curse-0.9.11.html` is a legacy path. The page carries the 1.0.16 build number.
 
 ## Compare the launcher with a fresh compilation
 
@@ -87,8 +87,8 @@ The release used the x64 .NET Framework compiler, version 14.8.10001.0. That com
 
 | Launcher check | SHA-256 |
 | --- | --- |
-| Original launcher prefix | `0a888475186a0002549d25cad4f2916c4f7775cb5be94b5f069d6835f4440524` |
-| After normalizing compiler metadata | `137675d52ed0fbf6ea8b2f2535b4d53d7629c1b80ca4c8f5f789dac5de1976ef` |
+| Original launcher prefix | `340f3929837337f0e267e62ec7fb10084c6c0517c70b63626aed180d4a8e34c1` |
+| After normalizing compiler metadata | `f353cb3f4b1f12adeb2b8eef6a4f19f07db87361f96e424296d2737580fee8eb` |
 
 This check covers the launcher. It reuses the packaged dependencies and does not rebuild the game data or independently audit WebView2. The repository alone cannot produce a playable game.
 

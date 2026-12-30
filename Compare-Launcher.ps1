@@ -9,8 +9,8 @@ function Get-Digest([byte[]] $Bytes) {
     try { return [BitConverter]::ToString($hash.ComputeHash($Bytes)).Replace('-','').ToLowerInvariant() }
     finally { $hash.Dispose() }
 }
-if ($Reference.Length -ne 1510912 -or (Get-Digest $Reference) -cne '0a888475186a0002549d25cad4f2916c4f7775cb5be94b5f069d6835f4440524') {
-    throw 'Expected the original 1.0.15 launcher bytes.'
+if ($Reference.Length -ne 1510912 -or (Get-Digest $Reference) -cne '340f3929837337f0e267e62ec7fb10084c6c0517c70b63626aed180d4a8e34c1') {
+    throw 'Expected the original 1.0.16 launcher bytes.'
 }
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (!(Test-Path -LiteralPath $compiler)) { throw 'Windows x64 .NET Framework C# compiler missing.' }

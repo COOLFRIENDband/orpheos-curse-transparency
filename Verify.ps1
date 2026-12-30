@@ -1,4 +1,4 @@
-# Local, read-only inspection of the Windows 1.0.15 game. No network, no game launch.
+# Local, read-only inspection of the Windows 1.0.16 game. No network, no game launch.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory, Position=0)] [string] $Game,
@@ -28,12 +28,12 @@ $exe = (Get-Item -LiteralPath $Game -ErrorAction Stop).FullName
 $reader = [IO.BinaryReader]::new([IO.File]::Open($exe,'Open','Read','Read'))
 try {
     $inputFile = $reader.BaseStream
-    if ($inputFile.Length -ne 3938461503L) { throw 'Expected the extracted 1.0.15 Windows game (3,938,461,503 bytes). Check the version and file type.' }
+    if ($inputFile.Length -ne 3938461901L) { throw 'Expected the extracted 1.0.16 Windows game (3,938,461,901 bytes). Check the version and file type.' }
     $actual = [BitConverter]::ToString($sha.ComputeHash($inputFile)).Replace('-','').ToLowerInvariant()
-    if ($actual -cne 'a977591f77d9495e25e403c1524c449b0dec664eeee521ea487079a00079239a') {
-        throw "The file differs from the 1.0.15 release. SHA-256 is $actual"
+    if ($actual -cne '798147a9b061d1483aee5e2c6445c1050ad92ac3dbba504aa1d44334f55e6de2') {
+        throw "The file differs from the 1.0.16 release. SHA-256 is $actual"
     }
-    Write-Output "Game matches Windows 1.0.15. SHA-256 $actual"
+    Write-Output "Game matches Windows 1.0.16. SHA-256 $actual"
     $footer = Read-Block ($inputFile.Length - 24) 24
     $bytes = [BitConverter]::ToInt64($footer,8)
     $table = [BitConverter]::ToInt64($footer,16)
@@ -42,7 +42,7 @@ try {
         throw 'Unexpected game package layout.'
     }
     $shell = Read-Block 0 $head
-    Test-Bytes $shell '0a888475186a0002549d25cad4f2916c4f7775cb5be94b5f069d6835f4440524' 'Launcher'
+    Test-Bytes $shell '340f3929837337f0e267e62ec7fb10084c6c0517c70b63626aed180d4a8e34c1' 'Launcher'
     $directory = [Text.Encoding]::ASCII.GetString((Read-Block ($head + $bytes) $table))
     $entries = [Collections.Hashtable]::new([StringComparer]::Ordinal)
     $next = 0L
@@ -56,7 +56,7 @@ try {
     Write-Output "Launcher matches. Found $($entries.Count) packed entries."
     # Only the two fixed, known HTML pages are eligible for export. Never use an archive name as a filesystem path.
     $pages = @(
-        @('Orpheos-Curse-0.9.11.html','game.html.txt','4e343196e232c8d9c9ca495b3c80642b5d788ab3a3c9cd288ffef2de1acd7ece'),
+        @('Orpheos-Curse-0.9.11.html','game.html.txt','3711b6ee7231a594ce9d65510d6b6b9645ec5fa5fba466a633f2a1826f72c16e'),
         @('Music/index.html','listening-room.html.txt','f6193ad8cd4513aa81ba09395b0f98376514e7a455247455c6285082c09d0040')
     )
     if ($ExportPages) {

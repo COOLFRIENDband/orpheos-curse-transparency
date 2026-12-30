@@ -51,7 +51,7 @@ say('Sconce sheet decoded '+sconce34.naturalWidth+'x'+sconce34.naturalHeight);
 const velvet31=new Image();velvet31.src='Art100/Velvet31.webp';await velvet31.decode();check(velvet31.naturalWidth===1586,'velvet');
 check(typeof barrelFrame31==='function'&&typeof shadowGlass31==='function'&&typeof discPalace31==='function','visual hooks missing');
 const footer33=document.getElementById('foot');
-check(footer33.dataset.build==='1.0.15'&&!footer33.textContent.includes('0.9.')&&footer33.textContent.includes('youtube.com/coolfriend')&&footer33.textContent.includes('unofficial fan project'),'Title disclaimer');
+check(footer33.dataset.build==='1.0.16'&&!footer33.textContent.includes('0.9.')&&footer33.textContent.includes('youtube.com/coolfriend')&&footer33.textContent.includes('unofficial fan project'),'Title disclaimer');
 openMenu('extras');check(rows[7][0]==='Credits','Credits in Extras');openMenu('title');
 const art32=[80,81,86,87,89,272,279,280,284,287,292,302,338,339,340,341,342,640,659,844,1316,1320,1321,1322,1323,1534,1537,1548,1553,1556,1574,2187,2188,2189,2190,2191];
 check(art32.length>0&&art32.every(id=>artIds100.has(id)),'Enhanced scene registration');
