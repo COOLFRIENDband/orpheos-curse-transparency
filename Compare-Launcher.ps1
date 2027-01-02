@@ -9,8 +9,8 @@ function Get-Digest([byte[]] $Bytes) {
     try { return [BitConverter]::ToString($hash.ComputeHash($Bytes)).Replace('-','').ToLowerInvariant() }
     finally { $hash.Dispose() }
 }
-if ($Reference.Length -ne 1510912 -or (Get-Digest $Reference) -cne '340f3929837337f0e267e62ec7fb10084c6c0517c70b63626aed180d4a8e34c1') {
-    throw 'Expected the original 1.0.16 launcher bytes.'
+if ($Reference.Length -ne 1511936 -or (Get-Digest $Reference) -cne 'e418037c94f5cbabd54647788b394d4e52a4e73ed42b1153a1f0e32f743ba976') {
+    throw 'Expected the original 1.0.17 launcher bytes.'
 }
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (!(Test-Path -LiteralPath $compiler)) { throw 'Windows x64 .NET Framework C# compiler missing.' }
@@ -30,18 +30,18 @@ function Copy-Resource([string] $Name, [int] $Start, [int] $Length, [string] $Ha
 # Check that the two ID representations agree before excluding their values.
 function Get-ComparableDigest([byte[]] $Image) {
     $copy = [byte[]]$Image.Clone()
-    if ($copy.Length -ne 1510912 -or [BitConverter]::ToInt32($copy,60) -ne 128 -or
+    if ($copy.Length -ne 1511936 -or [BitConverter]::ToInt32($copy,60) -ne 128 -or
         [BitConverter]::ToUInt32($copy,128) -ne 0x4550 -or
-        [Text.Encoding]::ASCII.GetString($copy,1306732,4) -cne 'BSJB' -or
-        [Text.Encoding]::ASCII.GetString($copy,1306816,5) -cne '#GUID' -or
-        [BitConverter]::ToInt32($copy,1306808) + 1306732 -ne 1330368 -or
-        [BitConverter]::ToInt32($copy,1306812) -ne 16) { throw 'Compiler output has a different layout.' }
-    $id = [Guid]::new([byte[]]$copy[1330368..1330383])
+        [Text.Encoding]::ASCII.GetString($copy,1308012,4) -cne 'BSJB' -or
+        [Text.Encoding]::ASCII.GetString($copy,1308096,5) -cne '#GUID' -or
+        [BitConverter]::ToInt32($copy,1308088) + 1308012 -ne 1331648 -or
+        [BitConverter]::ToInt32($copy,1308092) -ne 16) { throw 'Compiler output has a different layout.' }
+    $id = [Guid]::new([byte[]]$copy[1331648..1331663])
     $name = '<PrivateImplementationDetails>{' + $id.ToString('D').ToUpperInvariant() + '}'
-    if ([Text.Encoding]::ASCII.GetString($copy,1317139,$name.Length) -cne $name) { throw 'Generated class and module IDs do not agree.' }
+    if ([Text.Encoding]::ASCII.GetString($copy,1318419,$name.Length) -cne $name) { throw 'Generated class and module IDs do not agree.' }
     [Array]::Clear($copy,136,4)
-    [Array]::Clear($copy,1330368,16)
-    [Array]::Clear($copy,1317170,36)
+    [Array]::Clear($copy,1331648,16)
+    [Array]::Clear($copy,1318450,36)
     return Get-Digest $copy
 }
 
@@ -50,10 +50,10 @@ try {
     Copy-Resource 'Microsoft.Web.WebView2.Core.dll' 19916 603712 '88a3b62f45225a811cdb85df6dfd95c2bff9a0e43e3b04f813b125eaca56cc9f'
     Copy-Resource 'Microsoft.Web.WebView2.WinForms.dll' 623636 38488 '29fc954c3fde1749817d158f3dd5ebe9efd3b3ce9708d86092fb1e9f023a1cb0'
     Copy-Resource 'WebView2Loader.dll' 662132 165968 '462b36fd1be6ca9f7563466a89e57c41ef4a4def3e0a84fa885d203aea4a3aaf'
-    Copy-Resource 'wood.jpg' 849156 457575 'd498dc94904dec42a1036729c54550e537fabdb0f8900ad0a6bfd687153131ca'
+    Copy-Resource 'wood.jpg' 850436 457575 'd498dc94904dec42a1036729c54550e537fabdb0f8900ad0a6bfd687153131ca'
     # Recreate the .ico directory from the seven image dimensions and resource sizes.
-    $icons = @(@(16,1335688,879),@(24,1336568,1681),@(32,1338256,2762),@(48,1341024,5541),
-               @(64,1346568,9507),@(128,1356080,34041),@(0,1390128,119413))
+    $icons = @(@(16,1336712,879),@(24,1337592,1681),@(32,1339280,2762),@(48,1342048,5541),
+               @(64,1347592,9507),@(128,1357104,34041),@(0,1391152,119413))
     $mem = [IO.MemoryStream]::new()
     $writer = [IO.BinaryWriter]::new($mem)
     try {

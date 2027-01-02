@@ -51,8 +51,29 @@ say('Sconce sheet decoded '+sconce34.naturalWidth+'x'+sconce34.naturalHeight);
 const velvet31=new Image();velvet31.src='Art100/Velvet31.webp';await velvet31.decode();check(velvet31.naturalWidth===1586,'velvet');
 check(typeof barrelFrame31==='function'&&typeof shadowGlass31==='function'&&typeof discPalace31==='function','visual hooks missing');
 const footer33=document.getElementById('foot');
-check(footer33.dataset.build==='1.0.16'&&!footer33.textContent.includes('0.9.')&&footer33.textContent.includes('youtube.com/coolfriend')&&footer33.textContent.includes('unofficial fan project'),'Title disclaimer');
-openMenu('extras');check(rows[7][0]==='Credits','Credits in Extras');openMenu('title');
+check(footer33.dataset.build==='1.0.17'&&!footer33.textContent.includes('0.9.')&&footer33.textContent.includes('youtube.com/coolfriend')&&footer33.textContent.includes('unofficial fan project'),'Title disclaimer');
+openMenu('extras');check(rows[7][0]==='Credits','Credits in Extras');
+{
+ check(rows[8][0]==='Self-Running CD-ROM Demo'&&rows[9][0]==='The Midnight Society','Disc extras');
+ rows[9][1](1);
+ await until(()=>document.querySelectorAll('.strip117 img').length===17&&[...document.querySelectorAll('.strip117 img')].every(im=>im.naturalWidth===640&&im.naturalHeight===400));
+ action('ArrowLeft');
+ await until(()=>document.querySelector('.photo117')?.src.endsWith('/V_END17.png')&&document.querySelector('.photo117').naturalWidth===640);
+ action('Escape');check(screen==='extras'&&focus===9,'Gallery return');
+ rows[1][1](1);
+ check(rows.map(row=>row[0]).join('|')==='The Back Door, Part I|The Back Door, Part II|Welcome back|Intermission|Back','Original Back Room list');
+ action('Escape');check(screen==='extras','Back Room return');
+ rows[8][1](1);
+ const demo=document.querySelector('#archive117 video');
+ await until(()=>demo?.currentTime>0.08||demo?.error,10000);
+ check(!demo.error&&demo.duration>148&&demo.duration<150,'DOS demo playback');
+ demo.pause();demo.currentTime=74;
+ await until(()=>!demo.seeking&&demo.readyState>=2&&demo.currentTime>=73.9);
+ action('Escape');check(screen==='extras'&&focus===8&&!archive117&&!extrasPlayback102,'Demo return');
+ say('Disc gallery, Back Room, DOS demo playback and seek passed');
+}
+
+openMenu('title');
 const art32=[80,81,86,87,89,272,279,280,284,287,292,302,338,339,340,341,342,640,659,844,1316,1320,1321,1322,1323,1534,1537,1548,1553,1556,1574,2187,2188,2189,2190,2191];
 check(art32.length>0&&art32.every(id=>artIds100.has(id)),'Enhanced scene registration');
 const restoredViews=[...new Set([308,309,126,127,729,730,1180,1181,1187,1188,1189,1196,1197,1203,1204,1213,1237,1238,1239,1240,1241,1242,2052,2163,2167,2172,2173,...art32])];
@@ -77,12 +98,12 @@ const loadOne14=async k=>{
 };
 for(let id of [41,137,228,285,454,463,595,709,915,1422,1779,2188,2626,2889,3160,26])await loadOne14(id);
 say('16 remastered scenes decoded');
-check(Object.keys(specs15).length===70&&Object.keys(sprRects15).length===107&&Object.keys(uiList15).length===568,'remastered totals');
+check(Object.keys(specs15).length===70&&Object.keys(sprRects15).length===107&&Object.keys(uiList15).length===570,'remastered totals');
 for(let id of [138,2119,2831]){
  const row=sprRects15[id][0],s=fetchSpr15(row);
  await s.ready;check(s.state===1,'sprite '+id)
 }
-for(let k of ['b991','b1858','T1736','c2948','c2911'])check(await uiReady15(k),'UI '+k);
+for(let k of ['b991','b1819','b1821','b1858','T1736','c2948','c2911'])check(await uiReady15(k),'UI '+k);
 say('animation, puzzle, title and cursor frames decoded');
 for(const id of ['INTRO','E17','CA','FFKG','BONUS0','DUA','SC34','ZD2C']){
  const t=prepFilm15(id);await t.ready;check(t.decoded,'decode '+id);

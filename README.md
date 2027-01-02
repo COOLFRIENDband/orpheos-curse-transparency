@@ -1,8 +1,8 @@
 # Orpheo's Curse | Check your Windows download
 
-**COOL FRIEND | Windows x64 | Fan restoration 1.0.16**
+**COOL FRIEND | Windows x64 | Fan restoration 1.0.17**
 
-**The 1.0.16 game EXE is unsigned.** Windows may show "Unknown publisher" or an [unrecognized app warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). This page lets you check your copy before deciding whether to open it. It covers the main game EXE only. The separate updater is outside this review.
+**The 1.0.17 game EXE is unsigned.** Windows may show "Unknown publisher" or an [unrecognized app warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation). This page lets you check your copy before deciding whether to open it. It covers the main game EXE only. The separate updater is outside this review.
 
 ## Check your copy without opening the game
 
@@ -11,45 +11,45 @@
 3. Open PowerShell in the extracted folder and run the built-in command below. You don't need to download any scripts from this repository.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\Orpheos-Curse-1.0.16.exe
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Orpheos-Curse-1.0.17.exe
 ```
 
 Compare the full hash with the EXE row below. Capitalization doesn't matter. To check the original ZIP instead, use its filename in the same command.
 
-| Windows 1.0.16 file | Bytes | SHA-256 |
+| Windows 1.0.17 file | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `Orpheos-Curse-1.0.16.exe` | 3,938,461,901 | `798147a9b061d1483aee5e2c6445c1050ad92ac3dbba504aa1d44334f55e6de2` |
-| `Orpheos-Curse-1.0.16-Windows.zip` | 3,870,459,644 | `86a2d56267ac853d60fab9ca3fc64571b8d0442ebda121f1fae930787adb978e` |
+| `Orpheos-Curse-1.0.17.exe` | 3,970,054,498 | `e9ae6072b11bed59835c0cbb780a7478e4f50b1f3f29479ae0a2b9fd3dd2755d` |
+| `Orpheos-Curse-1.0.17-Windows.zip` | 3,901,949,786 | `700becccd57880622ae933c18a75e9fd8573ffaaffc4661c9be9053860240927` |
 
 If the checksums differ, leave the file closed. Check the version, file type and whether the download finished. A matching hash tells you that your file matches the release recorded here. It cannot establish that a file is safe or verify who wrote it.
 
-## What we checked on December 30, 2026
+## What we checked on January 1, 2027
 
 | Check | Result for the release above |
 | --- | --- |
 | Antivirus | Microsoft Defender reported no threats in a custom scan of the extracted EXE. Separate scans of the two exported pages and the three embedded WebView2 DLLs also reported no threats. |
 | Windows signatures | PowerShell reported `NotSigned` for the game. It reported `Valid` with Microsoft Corporation as the signer for the embedded WebView2 Core, WinForms and Loader DLLs, version 1.0.2903.40. Those signatures cover only those DLLs. |
-| Launcher source | We recompiled the launcher from the files here and compared it with the first 1,510,912 bytes of the game. The only differences were the compiler timestamp and module ID. |
+| Launcher source | We recompiled the launcher from the files here and compared it with the first 1,511,936 bytes of the game. The only differences were the compiler timestamp and module ID. |
 
 These are checks we ran on our own release. A scanner can miss threats, especially in packed files. We haven't independently audited every part of the game. If you're unsure, leave it closed. To report a problem, include the filename, checksum and exact warning. Remove personal details and local paths from screenshots. Please keep game files out of public reports.
 
 ## What's in the EXE?
 
-[Browse all 10,965 packaged files and their sizes](Package-index.txt) without downloading or opening the game. This is the exact directory stored inside the EXE. Each row gives a byte offset relative to the start of the data, the length in bytes and the internal filename. To find a file's starting byte in the EXE, add 1,510,912 to the first column.
+[Browse all 10,987 packaged files and their sizes](Package-index.txt) without downloading or opening the game. This is the exact directory stored inside the EXE. Each row gives a byte offset relative to the start of the data, the length in bytes and the internal filename. To find a file's starting byte in the EXE, add 1,511,936 to the first column.
 
 | Part of the EXE | Size in bytes |
 | --- | ---: |
-| Windows launcher, embedded libraries and startup resources | 1,510,912 |
-| Packed files, including the two HTML pages | 3,936,477,860 |
-| File directory | 473,105 |
+| Windows launcher, embedded libraries and startup resources | 1,511,936 |
+| Packed files, including the two HTML pages | 3,968,068,553 |
+| File directory | 473,985 |
 | Package footer | 24 |
-| **Total** | **3,938,461,901** |
+| **Total** | **3,970,054,498** |
 
 The directory lists the top-level entries in the package. It does not list code and assets embedded inside other files. Some entries have generic `.bin` names. File extensions alone can't tell you what a file contains.
 
 ## What runs on Windows
 
-The EXE starts with a C# Windows Forms launcher. A package with 10,965 entries follows it. The launcher uses Microsoft Edge WebView2 to display two local HTML pages. The main page contains the JavaScript that implements gameplay. The other runs the Listening Room. You can inspect both from your copy with the steps below.
+The EXE starts with a C# Windows Forms launcher. A package with 10,987 entries follows it. The launcher uses Microsoft Edge WebView2 to display two local HTML pages. The main page contains the JavaScript that implements gameplay. The other runs the Listening Room. You can inspect both from your copy with the steps below.
 
 | File | What to look for |
 | --- | --- |
@@ -64,14 +64,14 @@ The launcher uses `%LOCALAPPDATA%\OrpheosPalace` for its WebView2 profile and lo
 
 ## Inspect the packaged code
 
-The HTML pages include inline media, fonts and game data. To read both pages exactly as shipped, use your own local copy of the 1.0.16 game. Review [Verify.ps1](Verify.ps1) first. Run the following from this repository’s root, adjusting the game path. Choose a new folder outside the repository for the private review copies.
+The HTML pages include inline media, fonts and game data. To read both pages exactly as shipped, use your own local copy of the 1.0.17 game. Review [Verify.ps1](Verify.ps1) first. Run the following from this repository’s root, adjusting the game path. Choose a new folder outside the repository for the private review copies.
 
 ```powershell
-$game = 'C:\Games\Orpheos-Curse-1.0.16.exe'
-.\Verify.ps1 -Game $game -ExportPages "$env:TEMP\Orpheo-1.0.16-review"
+$game = 'C:\Games\Orpheos-Curse-1.0.17.exe'
+.\Verify.ps1 -Game $game -ExportPages "$env:TEMP\Orpheo-1.0.17-review"
 ```
 
-The script checks the entire file, package layout, launcher and both pages. It saves the original page bytes as `game.html.txt` and `listening-room.html.txt` for inspection in a text editor. It never starts the game. Omit `-ExportPages` to check the file without exporting anything. The internal name `Orpheos-Curse-0.9.11.html` is a legacy path. The page carries the 1.0.16 build number.
+The script checks the entire file, package layout, launcher and both pages. It saves the original page bytes as `game.html.txt` and `listening-room.html.txt` for inspection in a text editor. It never starts the game. Omit `-ExportPages` to check the file without exporting anything. The internal name `Orpheos-Curse-0.9.11.html` is a legacy path. The page carries the 1.0.17 build number.
 
 ## Compare the launcher with a fresh compilation
 
@@ -87,8 +87,8 @@ The release used the x64 .NET Framework compiler, version 14.8.10001.0. That com
 
 | Launcher check | SHA-256 |
 | --- | --- |
-| Original launcher prefix | `340f3929837337f0e267e62ec7fb10084c6c0517c70b63626aed180d4a8e34c1` |
-| After normalizing compiler metadata | `f353cb3f4b1f12adeb2b8eef6a4f19f07db87361f96e424296d2737580fee8eb` |
+| Original launcher prefix | `e418037c94f5cbabd54647788b394d4e52a4e73ed42b1153a1f0e32f743ba976` |
+| After normalizing compiler metadata | `80731a8a32646b4e9f34c6e5142462af58543ebb050b0fd1a7d5609c7ccce31d` |
 
 This check covers the launcher. It reuses the packaged dependencies and does not rebuild the game data or independently audit WebView2. The repository alone cannot produce a playable game.
 

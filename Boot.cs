@@ -13,8 +13,8 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("The Tale of Orpheo’s Curse")]
 [assembly:AssemblyProduct("Orpheo's Palace")]
 [assembly:AssemblyDescription("The Tale of Orpheo’s Curse • Windows edition")]
-[assembly:AssemblyVersion("1.0.16.0")]
-[assembly:AssemblyFileVersion("1.0.16.0")]
+[assembly:AssemblyVersion("1.0.17.0")]
+[assembly:AssemblyFileVersion("1.0.17.0")]
 
 internal static class Boot {
  public const string Title="The Tale of Orpheo’s Curse";
